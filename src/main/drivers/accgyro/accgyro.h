@@ -61,6 +61,9 @@ typedef enum {
     GYRO_BMI270,
     GYRO_LSM6DSO,
     GYRO_LSM6DSV16X,
+    GYRO_LSM6DSV320XTR,
+    GYRO_LSM6DSV32X,
+    GYRO_LSM6DSK320X,
     GYRO_VIRTUAL
 } gyroHardware_e;
 
@@ -111,6 +114,11 @@ typedef struct gyroDev_s {
     sensor_align_e gyroAlign;
     gyroRateKHz_e gyroRateKHz;
     gyroModeSPI_e gyroModeSPI;
+#if defined(USE_ACCGYRO_LSM6DSV16X) || defined(USE_ACCGYRO_LSM6DSV32X) || defined(USE_ACCGYRO_LSM6DSV320XTR) || defined(USE_ACCGYRO_LSM6DSK320X)
+    uint32_t lsm6dsvDmaSequence;
+    int16_t lsm6dsvDmaSample[2 * XYZ_AXIS_COUNT];
+    bool lsm6dsvDmaReady;
+#endif
     uint32_t detectedEXTI;
     uint32_t gyroLastEXTI;
     uint32_t gyroSyncEXTI;

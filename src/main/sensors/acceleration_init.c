@@ -92,7 +92,9 @@
     !defined(USE_ACC_SPI_ICM20689) && !defined(USE_ACCGYRO_LSM6DSO) && !defined(USE_ACCGYRO_BMI160) && \
     !defined(USE_ACCGYRO_BMI270) && !defined(USE_ACC_SPI_ICM42605) && !defined(USE_ACC_SPI_ICM42688P) && \
     !defined(USE_ACC_ADXL345) && !defined(USE_ACC_BMA280) && !defined(USE_ACC_LSM303DLHC) && \
-    !defined(USE_ACC_MMA8452) && !defined(USE_ACC_LSM303DLHC) && !defined(USE_ACCGYRO_LSM6DSV16X) && \
+    !defined(USE_ACC_MMA8452) && !defined(USE_ACC_LSM303DLHC) && \
+    !defined(USE_ACCGYRO_LSM6DSK320X) && \
+    !defined(USE_ACCGYRO_LSM6DSV16X) && !defined(USE_ACCGYRO_LSM6DSV32X) && !defined(USE_ACCGYRO_LSM6DSV320XTR) && \
 	!defined(USE_VIRTUAL_ACC)
 #error At least one USE_ACC device definition required
 #endif
@@ -330,10 +332,21 @@ retry:
         FALLTHROUGH;
 #endif
 
-#ifdef USE_ACCGYRO_LSM6DSV16X
+#ifdef USE_ACCGYRO_LSM6DSK320X
+    case ACC_LSM6DSK320X:
+        if (lsm6dsk320xSpiAccDetect(dev)) {
+            accHardware = ACC_LSM6DSK320X;
+            break;
+        }
+        FALLTHROUGH;
+#endif
+#if defined(USE_ACCGYRO_LSM6DSV16X) || defined(USE_ACCGYRO_LSM6DSV32X) || defined(USE_ACCGYRO_LSM6DSV320XTR)
     case ACC_LSM6DSV16X:
+    case ACC_LSM6DSV320XTR:
+    case ACC_LSM6DSV32X:
         if (lsm6dsv16xSpiAccDetect(dev)) {
-            accHardware = ACC_LSM6DSV16X;
+            accHardware = dev->mpuDetectionResult.sensor == LSM6DSV320XTR_SPI ? ACC_LSM6DSV320XTR :
+                (dev->mpuDetectionResult.sensor == LSM6DSV32X_SPI ? ACC_LSM6DSV32X : ACC_LSM6DSV16X);
             break;
         }
         FALLTHROUGH;

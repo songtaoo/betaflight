@@ -4673,6 +4673,15 @@ static void cliStatus(const char *cmdName, char *cmdline)
 #endif
 
     // Sensors
+#ifdef USE_ZHIMU_IMU_PROBE
+    extern unsigned imuProbeCount;
+    extern uint8_t imuProbeSamples[3][3];
+    cliPrintf("IMU probe only, samples=%u\r\n", imuProbeCount);
+    for (unsigned i = 0; i < imuProbeCount; i++) {
+        cliPrintf("IMU probe %u: 0F=0x%02x 17=0x%02x 75=0x%02x\r\n",
+            i + 1, imuProbeSamples[i][0], imuProbeSamples[i][1], imuProbeSamples[i][2]);
+    }
+#endif
     cliPrint("Gyros detected:");
     bool found = false;
     for (unsigned pos = 0; pos < 7; pos++) {
